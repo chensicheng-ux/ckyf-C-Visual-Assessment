@@ -4,7 +4,6 @@
 #include <vector>
 
 #include "army_manager.h"
-#include "enemy.h"
 
 namespace abyss {
 
@@ -25,19 +24,7 @@ void Hero::TickPetrified() {
 
 Unit* Hero::FirstEnemy(BattleContext& ctx) const {
   std::vector<Unit*> enemies = ctx.AliveOf(false);
-  if (enemies.empty()) return nullptr;
-
-  for (Unit* unit : enemies) {
-    auto* dragon = dynamic_cast<Dragon*>(unit);
-    if (dragon && dragon->FocusSoul()) {
-      const auto soul = std::find_if(enemies.begin(), enemies.end(),
-                                     [](const Unit* enemy) {
-                                       return enemy->Id() == "soul";
-                                     });
-      if (soul != enemies.end()) return *soul;
-    }
-  }
-  return enemies.front();
+  return enemies.empty() ? nullptr : enemies.front();
 }
 
 Warrior::Warrior() : Hero("warrior", "卡尔文", 150, 24, 2) {}

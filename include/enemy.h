@@ -53,13 +53,11 @@ class Dragon final : public Enemy {
   void BeginRound(int round, BattleContext& ctx);
   void MaybeSpawnSoul(BattleContext& ctx);
   bool SoulSummoned() const { return soul_summoned_; }
-  bool FocusSoul() const { return false; }
 
  private:
   Form form_ = Form::kFrost;
   bool soul_pending_ = false;
   bool soul_summoned_ = false;
-  int current_round_ = 0;
 };
 
 class DragonSoul final : public Enemy {

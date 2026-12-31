@@ -106,7 +106,6 @@ void Dragon::OnTurn(BattleContext& ctx) {
 }
 
 void Dragon::BeginRound(int round, BattleContext& ctx) {
-  current_round_ = round;
   static constexpr Form kForms[] = {Form::kFrost, Form::kFlame, Form::kRock};
   const Form next = kForms[((round - 1) / 4) % 3];
   if (next == form_) return;
