@@ -93,10 +93,7 @@ int Dragon::TakeDamage(int damage) {
                           : damage * (100 - physical_resist_) / 100;
   int actual = std::min(reduced, hp_);
 
-  // 第一次降到 25% 时生命锁定在 90，随后由战场生成龙灵。
-  if (!soul_summoned_ && hp_ - actual < 90) {
-    actual = std::max(0, hp_ - 90);
-  }
+  // 先完整结算触发龙灵的一击，再由战场生成龙灵并回满。
   // 龙灵阶段保留巨龙受到最后一击时的完整伤害。
   if (soul_summoned_) actual = reduced;
   hp_ -= actual;
@@ -133,7 +130,9 @@ void Dragon::BeginRound(int round, BattleContext& ctx) {
         heroes.begin(), heroes.end(), [](const Unit* lhs, const Unit* rhs) {
           return lhs->Hp() < rhs->Hp();
         });
-    ctx.Petrify(highest->Id(), 1);
+    if (heroes.size() > 1 || round != 45) {
+      ctx.Petrify(highest->Id(), 1);
+    }
   }
 }
 

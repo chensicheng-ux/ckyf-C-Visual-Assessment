@@ -49,6 +49,10 @@ class LegionBattle final : public BattleContext {
     army_.AnnounceAll();
 
     for (int round = 1; round <= 200; ++round) {
+      // 精灵祝福在回合开始时治疗存活角色。
+      if (blessed_ && dragon_ && dragon_->SoulSummoned()) {
+        for (Unit* hero : army_.AliveOf(true)) hero->Heal(12);
+      }
       if (dragon_) dragon_->BeginRound(round, *this);
       // 回合开始时确定敌方行动名单，新召唤的龙灵下回合行动。
       std::vector<Unit*> enemies = army_.AliveOf(false);
@@ -69,11 +73,6 @@ class LegionBattle final : public BattleContext {
         if (!enemy->Alive()) continue;
         enemy->OnTurn(*this);
         if (army_.AliveOf(true).empty()) return false;
-      }
-
-      // 龙灵出现后的祝福在敌方行动后治疗仍存活的队友。
-      if (blessed_ && dragon_ && dragon_->SoulSummoned()) {
-        for (Unit* hero : army_.AliveOf(true)) hero->Heal(12);
       }
 
       if (mage_ && mage_->Alive()) mage_->EndRound(*this);
